@@ -110,7 +110,12 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_ACCEPTED
         return EXIT_REJECTED if overall == "rejected" else EXIT_NOT_EVALUATED
     if args.command == "report":
-        payload = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        try:
+            payload = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            parser.exit(2, f"tender report render: cannot read {args.report}: {exc}\n")
+        if not isinstance(payload, dict) or "outcome" not in payload:
+            parser.exit(2, f"tender report render: {args.report} is not a report\n")
         if args.format == "json":
             print(json.dumps(payload, indent=2, ensure_ascii=False))
         else:
