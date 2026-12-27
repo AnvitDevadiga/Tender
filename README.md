@@ -7,6 +7,8 @@
 
 **Test AI-written code. See what actually passes.**
 
+[![CI](https://github.com/AnvitDevadiga/Tender/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnvitDevadiga/Tender/actions/workflows/ci.yml)
+
 Tender evaluates coding-agent patches against independent tests. Each check runs in a fresh, isolated workspace built from a pinned commit, with required tests the patch cannot change. Every run leaves an inspectable report and a hash-sealed evidence bundle.
 
 [Live demo](https://anvitdevadiga.github.io/Tender/) · [Recorded replay](https://anvitdevadiga.github.io/Tender/replay/) · [Patch verification](docs/PATCH_VERIFICATION.md) · [Security](docs/SECURITY.md)
