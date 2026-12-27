@@ -1,7 +1,8 @@
 # Current state
 
 Updated 2026-10-24 on branch `feature/tender-platform-v2` (version 0.2.0). The
-previous snapshot of this file (2026-10-16) is in Git history.
+previous snapshot of this file (2026-10-16) is in Git history. The license and
+GitHub Pages entries were corrected on 2026-12-27.
 
 ## Implemented and tested
 
@@ -22,6 +23,7 @@ previous snapshot of this file (2026-10-16) is in Git history.
 - Monochrome dashboard, replay, and landing page; keyboard navigation and
   dialog focus management; responsive from 320px to 1440px.
 - Packaged dashboard in the wheel; `tender` console script.
+- MIT license; landing page and replay published on GitHub Pages.
 
 ## Verified in this environment (2026-10-24)
 
@@ -49,10 +51,8 @@ previous snapshot of this file (2026-10-16) is in Git history.
   experiments, before these changes.
 - `docker compose up` itself was not run; the images and the API + worker
   processes were verified separately (above).
-- The GitHub Pages deployment of these changes has not been published.
 - No GitHub pull-request workflow, remote repository sources, multi-user
   authentication, signed evidence, or durable workflow resume.
-- No project license has been chosen.
 
 ## Open risks
 
