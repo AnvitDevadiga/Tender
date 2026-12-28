@@ -83,6 +83,22 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _load_benchmark(
+    parser: argparse.ArgumentParser, args: argparse.Namespace
+) -> tuple[ExperimentManifest, list[BenchmarkTask]]:
+    if not args.manifest or not args.dataset:
+        parser.error(f"{args.command} requires --manifest and --dataset")
+    path = args.manifest
+    try:
+        manifest = ExperimentManifest.load(path)
+        path = args.dataset
+        return manifest, BenchmarkTask.load_jsonl(path)
+    except KeyError as exc:
+        parser.error(f"cannot load {path}: missing field {exc}")
+    except (OSError, TypeError, ValueError) as exc:
+        parser.error(f"cannot load {path}: {exc}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
@@ -148,8 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(comparison, indent=2))
         return 0
     if args.command == "run-experiment":
-        if not args.manifest or not args.dataset:
-            parser.error("run-experiment requires --manifest and --dataset")
+        _load_benchmark(parser, args)
         try:
             result = run_experiment_sync(
                 args.manifest,
@@ -162,10 +177,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Experiment {result['status']}: {result['summary']}")
         return 0
     if args.command == "validate-benchmark":
-        if not args.manifest or not args.dataset:
-            parser.error("validate-benchmark requires --manifest and --dataset")
-        manifest = ExperimentManifest.load(args.manifest)
-        tasks = BenchmarkTask.load_jsonl(args.dataset)
+        manifest, tasks = _load_benchmark(parser, args)
         print(
             json.dumps(
                 {
