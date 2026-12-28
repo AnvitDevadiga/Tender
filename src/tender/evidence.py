@@ -227,6 +227,9 @@ def verify_bundle(directory: str | Path) -> list[str]:
         relative = str(entry.get("path", ""))
         listed.add(relative)
         target = root / relative
+        if not target.resolve().is_relative_to(root.resolve()):
+            problems.append(f"file outside the bundle: {relative}")
+            continue
         if not target.is_file():
             problems.append(f"missing file: {relative}")
             continue
