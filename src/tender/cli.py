@@ -132,6 +132,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "check-groq":
         return asyncio.run(_check_groq())
     if args.command == "worker":
+        if not os.getenv("TENDER_WORKSPACE_ROOT"):
+            parser.error("worker requires the TENDER_WORKSPACE_ROOT environment variable")
         asyncio.run(serve_worker())
         return 0
     if args.command == "compare":
