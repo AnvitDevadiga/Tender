@@ -210,17 +210,20 @@ def verify_bundle(directory: str | Path) -> list[str]:
     if not digest_path.is_file():
         problems.append(f"missing {MANIFEST_DIGEST}")
     else:
-        recorded = digest_path.read_text(encoding="utf-8").split()[0]
-        if recorded != sha256_bytes(payload):
+        recorded = digest_path.read_bytes().split()
+        if not recorded or recorded[0] != sha256_bytes(payload).encode():
             problems.append("manifest digest does not match manifest.json")
     try:
         manifest = json.loads(payload)
-    except json.JSONDecodeError:
+    except ValueError:
         return [*problems, "manifest.json is not valid JSON"]
+    entries = manifest.get("files") if isinstance(manifest, dict) else None
+    if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+        return [*problems, "manifest.json does not list the bundle files"]
     if manifest.get("schema") != EVIDENCE_SCHEMA:
         problems.append(f"unexpected schema: {manifest.get('schema')}")
     listed: set[str] = set()
-    for entry in manifest.get("files", []):
+    for entry in entries:
         relative = str(entry.get("path", ""))
         listed.add(relative)
         target = root / relative
