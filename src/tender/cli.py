@@ -7,6 +7,7 @@ import os
 import sys
 from pathlib import Path
 
+from . import __version__
 from .evidence import verify_bundle
 from .experiments import BenchmarkTask, ExperimentManifest
 from .patch_eval import PatchEvaluationError, evaluate_patch, render_markdown
@@ -36,6 +37,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tender", description="Independent, evidence-backed verification for code changes."
     )
+    parser.add_argument("--version", action="version", version=f"tender {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
 
     verify = commands.add_parser(
